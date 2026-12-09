@@ -52,3 +52,12 @@ jobs:
           echo "Image: ${{ steps.image.outputs.name }}:latest"
           echo "### Image published" >> "$GITHUB_STEP_SUMMARY"
           echo '`${{ steps.image.outputs.name }}:latest`' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Deploy on Render
+        env:
+          # The deploy hook URL is a secret: it lets anyone deploy the service.
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+          IMAGE: ${{ steps.image.outputs.name }}:${{ github.sha }}
+        run: |
+          curl --fail --silent --show-error --get "$RENDER_DEPLOY_HOOK_URL" \
+            --data-urlencode "imgURL=$IMAGE"
