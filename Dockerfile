@@ -2,7 +2,6 @@
 FROM mcr.microsoft.com/dotnet/aspnet:10.0
 WORKDIR /app
 COPY publish/ .
-# Default port; Render overrides it by setting PORT.
-ENV PORT=8080
+# The ASP.NET image listens on port 8080 by default.
 EXPOSE 8080
 ENTRYPOINT ["dotnet", "HelloApi.dll"]
