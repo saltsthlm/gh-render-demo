@@ -14,7 +14,7 @@ public class HelloController(IConfiguration configuration) : ControllerBase
         // it ever contains that key).
         var message = configuration["HELLO_MESSAGE"] ?? "(HELLO_MESSAGE is not set)";
 
-        return Ok(new HelloResponse("Hello 1!", message));
+        return Ok(new HelloResponse("Hello 2!", message));
     }
 }
 
